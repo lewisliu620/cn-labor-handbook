@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 参保地医保经办咨询
+    url: https://www.nhsa.gov.cn/
+    about: 待遇标准、备案、报销等个案问题请通过国家医保服务平台或 12393 医保服务热线咨询，本仓库不受理个案代理。

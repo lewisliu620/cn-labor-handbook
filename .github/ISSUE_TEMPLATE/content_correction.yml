@@ -1,0 +1,77 @@
+name: 法条/内容纠错
+about: 反馈条文过时、链接失效、条款号或表述有误
+title: "[纠错] 条目ID："
+labels: ["content-correction"]
+body:
+  - type: input
+    id: entry-id
+    attributes:
+      label: 条目 ID
+      description: 如 T6、C3、M2、Q7（见 content/entries.json）
+      placeholder: 例：T6
+    validations:
+      required: true
+  - type: input
+    id: law-title
+    attributes:
+      label: 法规/政策名称
+      placeholder: 例：中华人民共和国社会保险法
+    validations:
+      required: true
+  - type: input
+    id: article
+    attributes:
+      label: 条款号
+      placeholder: 例：第二十八条
+    validations:
+      required: true
+  - type: input
+    id: official-url
+    attributes:
+      label: 官方来源 URL
+      description: 仅限 gov.cn / nhsa.gov.cn / mohrss.gov.cn / nhc.gov.cn / court.gov.cn 等官方域名
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: verified-date
+    attributes:
+      label: 你核实该链接/条文的日期
+      placeholder: YYYY-MM-DD
+    validations:
+      required: true
+  - type: dropdown
+    id: issue-type
+    attributes:
+      label: 问题类型
+      options:
+        - 链接失效或跳转变更
+        - 条文已修订/废止
+        - 条款号引用错误
+        - 表述不准确
+        - 证据等级标注不当
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: 现状描述
+      description: 当前条目写了什么，哪里有问题
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: 建议修改
+    validations:
+      required: true
+  - type: checkboxes
+    id: self-check
+    attributes:
+      label: 自查
+      options:
+        - label: 我提供的是官方来源链接，非自媒体/商业站点
+          required: true
+        - label: 我未编造地方待遇标准、案例数字或案号
+          required: true

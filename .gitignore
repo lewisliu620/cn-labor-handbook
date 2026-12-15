@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node
+node_modules/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# 截图素材由 scripts/capture_site.py 生成并纳入版本控制；仅忽略临时录屏
+docs/assets/*.mp4

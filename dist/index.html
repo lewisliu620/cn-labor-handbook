@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>就医与医保自助手册 · 中文循证离线站</title>
+<style>
+/* cn-care-handbook 离线站样式：无外部字体/CDN，系统字体栈 */
+:root {
+  --blue: #4A90E2;
+  --green: #7ED321;
+  --red: #FF6B6B;
+  --ink: #333333;
+  --muted: #666666;
+  --line: #e3e8ef;
+  --bg: #f6f8fb;
+  --card: #ffffff;
+  --highlight: #fff7e6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 16px 64px; }
+
+header.site {
+  background: linear-gradient(135deg, #3b7bd4, #4A90E2);
+  color: #fff;
+  padding: 28px 16px 22px;
+}
+header.site .wrap { padding-bottom: 0; }
+header.site h1 { margin: 0 0 8px; font-size: 24px; }
+header.site p { margin: 4px 0; opacity: 0.95; }
+
+.disclaimer {
+  margin-top: 16px;
+  background: var(--highlight);
+  border-left: 4px solid var(--red);
+  color: #7a3b3b;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 10;
+  padding: 12px 0;
+}
+.toolbar input[type="search"] {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 16px;
+  background: var(--card);
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.chip {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--muted);
+}
+.chip.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  margin: 14px 0;
+}
+.card h3 { margin: 0 0 6px; font-size: 18px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+.badge {
+  font-size: 12px;
+  border-radius: 6px;
+  padding: 2px 8px;
+  background: #eef4fc;
+  color: var(--blue);
+}
+.badge.法律 { background: #e8f5e9; color: #2e7d32; }
+.badge.行政法规 { background: #e8f5e9; color: #2e7d32; }
+.badge.部门规章 { background: #e3f2fd; color: #1565c0; }
+.badge.国务院规范性文件 { background: #e3f2fd; color: #1565c0; }
+.badge.部门规范性文件 { background: #e3f2fd; color: #1565c0; }
+.badge.官方解读（经办口径） { background: #f3e5f5; color: #7b1fa2; }
+.badge.地方口径 { background: var(--highlight); color: #b26a00; }
+.badge.经验建议 { background: #f0f0f0; color: #555; }
+.badge.region { background: #ffebee; color: var(--red); }
+
+.summary { color: var(--muted); margin: 6px 0; }
+.body-list { margin: 10px 0; padding-left: 0; list-style: none; }
+.body-list li { padding: 4px 0; }
+.body-list li::before { content: "·"; color: var(--blue); margin-right: 8px; }
+
+.sources { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px; font-size: 13px; }
+.sources a { color: var(--blue); text-decoration: none; word-break: break-all; }
+.sources a:hover { text-decoration: underline; }
+.src-item { margin: 4px 0; color: var(--muted); }
+
+.copy-btn {
+  margin-top: 8px;
+  border: 1px solid var(--blue);
+  background: #fff;
+  color: var(--blue);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.copy-btn.done { background: var(--green); border-color: var(--green); color: #fff; }
+
+.calc-section { margin: 24px 0; }
+.calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 640px) { .calc-grid { grid-template-columns: 1fr; } }
+.field { margin: 10px 0; }
+.field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+.field input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 16px;
+}
+.calc-result {
+  background: #f3f9ee;
+  border: 1px solid var(--green);
+  border-radius: 10px;
+  padding: 14px;
+  margin-top: 12px;
+}
+.calc-result .line { margin: 4px 0; }
+.formula { font-size: 13px; color: var(--muted); }
+.notice { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+footer.site {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+.empty { color: var(--muted); text-align: center; padding: 30px 0; }
+
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <h1>就医与医保自助手册</h1>
+    <p>中文循证离线知识库：流程、材料、报销规则、模板、问答与地方差异提示。</p>
+    <p>法条与政策来源核实日期：2026-12-15 · 收录条目 37 条 · 官方来源 12 条</p>
+    <div class="disclaimer">
+      <strong>免责声明：</strong>本站内容为科普信息，不构成法律意见、诊疗建议或报销承诺。具体待遇标准以参保地医保经办机构与定点医疗机构口径为准；复杂情形请咨询当地医保部门、医疗机构或专业人士。
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="calc-section card" id="calculator">
+    <h3>医保报销估算器（纯前端，数据不出本机）</h3>
+    <p class="summary">输入金额与参保地待遇参数，估算统筹基金与个人负担；所有比例、起付线、封顶线需替换为当地实际数值。</p>
+    <div class="calc-grid">
+      <div>
+        <div class="field"><label>医疗总费用（元）</label><input id="pool-total" type="number" min="0" step="0.01" placeholder="如 10000"></div>
+        <div class="field"><label>政策范围内费用（目录内，元）</label><input id="pool-covered" type="number" min="0" step="0.01" placeholder="如 8000"></div>
+        <div class="field"><label>起付线（元）</label><input id="pool-deductible" type="number" min="0" step="0.01" placeholder="如 1000"></div>
+        <div class="field"><label>报销比例（0–1，如 0.8 表示 80%）</label><input id="pool-rate" type="number" min="0" max="1" step="0.05" placeholder="0.8"></div>
+        <div class="field"><label>年度封顶线（元，可选）</label><input id="pool-cap" type="number" min="0" step="0.01" placeholder="留空表示不设封顶"></div>
+        <button class="copy-btn" id="pool-calc">估算统筹报销</button>
+        <div class="calc-result" id="pool-result"><div class="notice">结果将在此显示，并附计算公式与法条来源。</div></div>
+      </div>
+      <div>
+        <div class="field"><label>基本医保报销后合规个人负担（元）</label><input id="ill-out" type="number" min="0" step="0.01" placeholder="如 30000"></div>
+        <div class="field"><label>大病保险起付线（元）</label><input id="ill-deductible" type="number" min="0" step="0.01" placeholder="如 15000"></div>
+        <div class="field"><label>大病报销比例（0–1）</label><input id="ill-rate" type="number" min="0" max="1" step="0.05" placeholder="0.6"></div>
+        <div class="field"><label>大病封顶线（元，可选）</label><input id="ill-cap" type="number" min="0" step="0.01" placeholder="留空表示不设封顶"></div>
+        <button class="copy-btn" id="ill-calc">估算大病保险</button>
+        <div class="calc-result" id="ill-result"><div class="notice">结果将在此显示，并附计算公式与政策来源。</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <input type="search" id="search" placeholder="搜索关键词：异地就医 / 病历 / 个人账户 / 大病保险 …">
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <main id="entries"></main>
+
+  <footer class="site">
+    <p>条目证据等级：法律 / 行政法规 / 部门规章 / 国务院规范性文件 / 部门规范性文件 / 官方解读（经办口径）/ 地方口径 / 经验建议。</p>
+    <p>地方差异条目仅提供官方查询入口与“以参保地为准”提示，本站不编造地方标准、赔偿案例数字或案号。</p>
+    <p>如发现条文过时或链接失效，请在仓库 Issue 中反馈条文名称、条款号与实际情况。</p>
+  </footer>
+</div>
+
+<script>
+window.HANDBOOK_DATA = {"sources": [{"id": "S1", "title": "中华人民共和国社会保险法（2018年修正）", "doc_type": "法律", "issuer": "全国人民代表大会常务委员会", "url": "https://www.gov.cn/guoqing/2021-10/29/content_5647616.htm", "mirror": "https://www.mohrss.gov.cn/xxgk2020/fdzdgknr/zcfg/fl/202011/t20201102_394629.html", "verified": "2026-12-15", "note": "第三章 基本医疗保险（第二十三条至第三十二条）、第五章 失业保险第四十八条、第六章 生育保险第五十五条、第十章监督与第十一章法律责任。"}, {"id": "S2", "title": "医疗保障基金使用监督管理条例（国务院令第735号）", "doc_type": "行政法规", "issuer": "国务院", "url": "https://www.gov.cn/zhengce/content/2021-02/19/content_5587668.htm", "verified": "2026-12-15", "note": "2021年5月1日起施行。含定点医药机构义务（第十五、十六条）、参保人员义务（第十七、十九、二十条）、违法情形与法律责任（第三十八、四十一条）。"}, {"id": "S3", "title": "国务院办公厅关于建立健全职工基本医疗保险门诊共济保障机制的指导意见（国办发〔2021〕14号）", "doc_type": "国务院规范性文件", "issuer": "国务院办公厅", "url": "https://www.gov.cn/zhengce/zhengceku/2021-04/22/content_5601280.htm", "verified": "2026-12-15", "note": "普通门诊统筹、门诊慢特病保障、个人账户计入办法与家庭共济使用范围。"}, {"id": "S4", "title": "国务院办公厅关于全面实施城乡居民大病保险的意见（国办发〔2015〕57号）", "doc_type": "国务院规范性文件", "issuer": "国务院办公厅", "url": "https://www.gov.cn/zhengce/content/2015-08/02/content_10041.htm", "verified": "2026-12-15", "note": "大病保险作为基本医保的拓展延伸，对大病患者高额医疗费用给予进一步保障；起付线、支付比例、封顶线由各地结合实际确定。"}, {"id": "S5", "title": "国家医保局 财政部关于进一步做好基本医疗保险跨省异地就医直接结算工作的通知（医保发〔2022〕22号）", "doc_type": "部门规范性文件", "issuer": "国家医疗保障局、财政部", "url": "https://www.gov.cn/zhengce/zhengceku/2022-07/26/content_5702881.htm", "verified": "2026-12-15", "note": "异地就医备案渠道、备案类型、转诊就医、直接结算与补办备案等经办规则。"}, {"id": "S6", "title": "国家医保局：“跨省异地”就医如何直接报销？（政策问答）", "doc_type": "官方解读（经办口径）", "issuer": "国家医疗保障局", "url": "https://www.nhsa.gov.cn/art/2025/6/7/art_52_16755.html", "verified": "2026-12-15", "note": "2025-06-07 发布，备案操作步骤、备案类型选择、备案进度查询与联网定点机构查询。"}, {"id": "S7", "title": "医疗机构病历管理规定（2013年版）（国卫医发〔2013〕31号）", "doc_type": "部门规范性文件", "issuer": "原国家卫生计生委、国家中医药管理局", "url": "https://www.gov.cn/gongbao/content/2014/content_2600084.htm", "verified": "2026-12-15", "note": "第四章 病历的借阅与复制：第十七至十九条规定可申请复制的人员、身份材料与可复制病历范围。"}, {"id": "S8", "title": "医疗纠纷预防和处理条例（国务院令第701号）", "doc_type": "行政法规", "issuer": "国务院", "url": "https://www.gov.cn/zhengce/content/2018-08/31/content_5318057.htm", "verified": "2026-12-15", "note": "第十六条 患者查阅复制病历资料的权利；第二十二条 纠纷解决途径；第二十三、二十四条 病历资料封存与告知事项。"}, {"id": "S9", "title": "国务院关于整合城乡居民基本医疗保险制度的意见（国发〔2016〕3号）", "doc_type": "国务院规范性文件", "issuer": "国务院", "url": "https://www.gov.cn/gongbao/content/2016/content_5036268.htm", "verified": "2026-12-15", "note": "统一城乡居民医保制度；筹资标准、待遇政策、缴费期与等待期由统筹地区按国家规定细化。"}, {"id": "S10", "title": "处方管理办法（卫生部令第53号）", "doc_type": "部门规章", "issuer": "原卫生部", "url": "https://www.gov.cn/zhengce/2007-02/14/content_5713779.htm", "verified": "2026-12-15", "note": "第五十条 处方保存期限：普通/急诊/儿科处方1年，毒性药品与第二类精神药品2年，麻醉药品和第一类精神药品3年。"}, {"id": "S11", "title": "中国政府网政策解读：跨省异地就医新规出台 这些细则事关你我", "doc_type": "官方解读（经办口径）", "issuer": "中国政府网", "url": "https://www.gov.cn/zhengce/2022-07/26/content_5702922.htm", "verified": "2026-12-15", "note": "概括“先备案、选定点、持码卡就医”流程；跨省直接结算执行“就医地目录、参保地政策”。"}, {"id": "S12", "title": "国家医疗保障局门户网站（官方查询入口）", "doc_type": "官方解读（经办口径）", "issuer": "国家医疗保障局", "url": "https://www.nhsa.gov.cn/", "verified": "2026-12-15", "note": "国家医保服务平台 APP、12393 医保服务热线、各地医保局经办入口的总门户；地方待遇标准以参保地经办机构公布口径为准。"}], "entries": [{"id": "T1", "category": "timeline", "title": "就医全流程总览：从挂号到离院", "summary": "一次普通就诊的标准动作顺序：挂号分诊 → 诊室就诊 → 检查/检验 → 回诊 → 缴费结算 → 取药或离院；住院则在入院登记后按病区流程办理结算。", "body": ["1. 挂号分诊：选择科室，实名挂号；复诊可通过医院线上渠道或窗口预约。", "2. 诊室就诊：向医生说明症状、既往病史与用药情况；持本人医保凭证接受实名就医核验。", "3. 检查/检验：按医嘱做化验、影像等检查，留存报告与申请单。", "4. 回诊看结果：医生根据报告给出诊断与处方。", "5. 缴费结算：在定点医疗机构直接结算医保支付部分，个人支付自付部分。", "6. 取药/离院：凭处方取药；住院患者在出院时办理费用总结算。", "各医院科室设置与动线不同，具体以就诊医院导诊与窗口指引为准。"], "sources": [{"source": "S2", "article": "第十七条"}], "evidence": "经验建议", "region_note": false, "tags": ["流程", "挂号", "门诊", "住院"]}, {"id": "T2", "category": "timeline", "title": "参保登记：职工、灵活就业与居民分别怎么参保", "summary": "职工医保由用人单位和职工共同缴费；灵活就业人员可参加职工医保并个人缴费；城乡居民医保实行个人缴费和政府补贴相结合。", "body": ["职工应当参加职工基本医疗保险，由用人单位和职工按照国家规定共同缴纳基本医疗保险费。", "无雇工的个体工商户、未在用人单位参加职工医保的非全日制从业人员以及其他灵活就业人员，可以参加职工基本医疗保险，由个人按规定缴费。", "城乡居民基本医疗保险实行个人缴费和政府补贴相结合；困难群体等所需个人缴费部分按规定由政府给予补贴。", "参保登记渠道、缴费基数与缴费比例由参保地经办机构公布，办理前先通过国家医保服务平台或参保地医保局确认。"], "sources": [{"source": "S1", "article": "第二十三条"}, {"source": "S1", "article": "第二十五条"}, {"source": "S9", "article": "全文"}], "evidence": "法律", "region_note": true, "tags": ["参保", "职工医保", "居民医保", "灵活就业"]}, {"id": "T3", "category": "timeline", "title": "退休后不再缴纳医保费的条件", "summary": "参加职工医保的个人，达到法定退休年龄时累计缴费达到国家规定年限的，退休后不再缴纳基本医疗保险费，按规定享受医保待遇；未达到年限的可以缴费至规定年限。", "body": ["法律框架：达到法定退休年龄且累计缴费达到国家规定年限，退休后不再缴费并继续享受职工医保待遇。", "不足年限的处理：未达到国家规定年限的，可以缴费至国家规定年限。", "注意：医保累计缴费年限（含视同缴费年限）的具体月数/年数标准由各统筹地区规定，本站不罗列地方年限数字，以参保地医保经办机构口径为准。"], "sources": [{"source": "S1", "article": "第二十七条"}], "evidence": "法律", "region_note": true, "tags": ["退休", "缴费年限", "职工医保"]}, {"id": "T4", "category": "timeline", "title": "门诊就诊与普通门诊统筹报销流程", "summary": "在定点医疗机构门诊就医，符合医保药品目录、诊疗项目、医疗服务设施标准以及急诊、抢救的医疗费用，按国家规定从基本医保基金支付；职工普通门诊统筹按各地门诊共济方案报销。", "body": ["1. 选择定点医疗机构就诊，主动出示医保电子凭证或社会保障卡。", "2. 医生开具处方与检查项目；属于医保支付范围的费用在结算时直接纳入统筹计算。", "3. 结算时只支付个人自付部分，统筹支付部分由经办机构与医疗机构直接结算。", "职工普通门诊统筹的起付线、报销比例、年度限额按当地门诊共济保障机制执行。"], "sources": [{"source": "S1", "article": "第二十八条"}, {"source": "S1", "article": "第二十九条"}, {"source": "S3", "article": "全文"}], "evidence": "国务院规范性文件", "region_note": true, "tags": ["门诊", "门诊统筹", "报销流程"]}, {"id": "T5", "category": "timeline", "title": "住院办理：入院登记到出院结算", "summary": "住院时先办理入院登记并核验医保凭证；出院时符合规定的住院费用由医保经办机构与定点医疗机构直接结算，个人只付自付部分。", "body": ["1. 入院登记：凭入院通知、医保凭证和身份证件办理登记，确认参保身份与险种。", "2. 住院期间：配合实名就医核验；医疗机构按诊疗规范提供合理、必要的医药服务。", "3. 出院结算：应当由基本医保基金支付的部分，由经办机构与医疗机构直接结算；个人支付自付、自费部分。", "住院押金、预缴金额不是医保报销金额，多退少补；费用明细可要求医疗机构如实出具。"], "sources": [{"source": "S1", "article": "第二十九条"}, {"source": "S2", "article": "第十五条"}], "evidence": "经验建议", "region_note": false, "tags": ["住院", "直接结算", "押金"]}, {"id": "T6", "category": "timeline", "title": "跨省异地就医：先备案、选定点、持码卡就医", "summary": "跨省异地长期居住或临时外出就医的参保人员，办理异地就医备案后，可在备案地开通的跨省联网定点医疗机构享受直接结算；流程概括为“先备案、选定点、持码卡就医”。", "body": ["第一步 备案：通过国家医保服务平台 APP、国家异地就医备案小程序、国务院客户端小程序或参保地经办机构窗口办理；按提示选择参保地、就医地、参保险种与备案类型。", "第二步 选定点：在备案地已开通的跨省联网定点医疗机构就医购药；住院费用在备案地所有联网定点机构直接结算，门诊按参保地异地就医管理规定选择联网定点医药机构。", "第三步 持凭证就医：出示医保电子凭证或社会保障卡，出院/就诊时直接结算。", "备案生效后可在备案记录中查询进度；异地急诊抢救人员视同已备案，无需另行办理备案手续。"], "sources": [{"source": "S5", "article": "第一条"}, {"source": "S11", "article": "全文"}, {"source": "S6", "article": "全文"}], "evidence": "部门规范性文件", "region_note": false, "tags": ["异地就医", "备案", "跨省", "直接结算"]}, {"id": "T7", "category": "timeline", "title": "发生医疗纠纷：解决途径与病历封存时点", "summary": "医患双方可通过自愿协商、人民调解、行政调解、诉讼等途径解决纠纷；发生纠纷时医疗机构应告知病历查阅复制与封存规定，封存病历需医患双方在场。", "body": ["解决途径：双方自愿协商；申请人民调解；申请行政调解；向人民法院提起诉讼；法律、法规规定的其他途径。", "知情权：发生医疗纠纷，医疗机构应当告知患者或其近亲属纠纷解决途径、病历资料与现场实物封存启封规定、病历查阅复制规定。", "病历封存：需要封存、启封病历资料的，应当在医患双方在场情况下进行；封存的病历可以是原件或复制件，由医疗机构保管；病历尚未完成需封存的，对已完成部分先行封存。", "本站不提供个案法律代理；争议较大时可向医疗纠纷人民调解委员会或当地卫生健康部门咨询。"], "sources": [{"source": "S8", "article": "第二十二条"}, {"source": "S8", "article": "第二十三条"}, {"source": "S8", "article": "第二十四条"}], "evidence": "行政法规", "region_note": false, "tags": ["医疗纠纷", "病历封存", "调解", "诉讼"]}, {"id": "T8", "category": "timeline", "title": "没能直接结算时：手工报销与补办备案", "summary": "自费结算后，可按参保地规定补办备案并申请手工报销；所需材料、办理时限与报销比例以参保地医保经办机构口径为准。", "body": ["政策依据：符合条件的参保人员可以补办异地就医备案；自费结算出院的，可补办备案登记后按参保地规定申请医保手工报销。", "一般需要准备：身份证件、医保凭证、医疗费用票据、费用明细清单、病历资料、诊断证明、银行卡信息等（清单为通用提示，非官方固定表格）。", "时限提示：手工报销通常有申请时限，各地规定不同；就诊后应尽早向参保地经办机构确认材料清单与截止日期。", "本站不汇总各地手工报销时限与比例；未核实到的地方标准不在此编造。"], "sources": [{"source": "S5", "article": "第一条"}], "evidence": "地方口径", "region_note": true, "tags": ["手工报销", "补办备案", "材料", "时限"]}, {"id": "E1", "category": "evidence", "title": "门诊留存材料清单", "summary": "门诊就诊后建议留存门诊病历、处方、检查检验报告、费用票据与结算单据；处方由调剂医疗机构按规定年限保存，个人可自备复印件或照片留存。", "body": ["建议留存：门诊病历本/电子病历记录、处方笺、检验报告、影像报告与胶片/电子影像、费用发票、医保结算单、用药清单。", "处方保存：普通处方、急诊处方、儿科处方保存期限为1年；医疗用毒性药品、第二类精神药品处方保存2年；麻醉药品和第一类精神药品处方保存3年，由调剂处方的医疗机构妥善保存。", "保存建议：票据按就诊时间建档；电子报告备份云端或本地文件夹；复诊时带上次资料，避免重复检查。"], "sources": [{"source": "S7", "article": "第十九条"}, {"source": "S10", "article": "第五十条"}], "evidence": "部门规章", "region_note": false, "tags": ["材料清单", "门诊", "处方", "票据"]}, {"id": "E2", "category": "evidence", "title": "住院材料清单", "summary": "住院期间与出院后应留意：入院记录、手术/麻醉同意书与记录、特殊检查同意书、出院记录、病理报告、检验影像报告、护理记录、费用清单等病历与费用资料。", "body": ["可复制的病历范围包括：体温单、医嘱单、住院志（入院记录）、手术同意书、麻醉同意书、麻醉记录、手术记录、病重（病危）护理记录、出院记录、输血治疗知情同意书、特殊检查（特殊治疗）同意书、病理报告、检验报告等辅助检查报告单、医学影像检查资料等。", "患者有权查阅、复制其门诊病历、住院志、体温单、医嘱单、化验单（检验报告）、医学影像检查资料、特殊检查同意书、手术同意书、手术及麻醉记录、病理资料、护理记录、医疗费用以及国家规定的其他属于病历的全部资料。", "出院时核对费用清单与结算单；对收费项目有疑问，先向医院物价/医保窗口核实。"], "sources": [{"source": "S7", "article": "第十九条"}, {"source": "S8", "article": "第十六条"}], "evidence": "行政法规", "region_note": false, "tags": ["材料清单", "住院", "病历", "费用清单"]}, {"id": "E3", "category": "evidence", "title": "复印病历：谁能申请、要带什么材料", "summary": "患者本人或其委托代理人、死亡患者法定继承人或其代理人可申请复制病历；本人申请带有效身份证明，代理申请还需代理关系证明与授权委托书。", "body": ["可申请人员：患者本人或者其委托代理人；死亡患者法定继承人或者其代理人。", "身份材料：申请人为患者本人的，提供有效身份证明；为代理人的，提供患者及代理人有效身份证明、代理关系法定证明材料和授权委托书；死亡患者继承人申请的，提供死亡证明、继承人有效身份证明与关系证明。", "医疗机构受理复制申请后，在申请人在场情况下复制；复制病历经双方确认无误后加盖医疗机构证明印记。", "可复制范围见 E2 条目；具体办理部门与流程以就诊医院病案室规定为准。"], "sources": [{"source": "S7", "article": "第十七条"}, {"source": "S7", "article": "第十八条"}, {"source": "S7", "article": "第十九条"}, {"source": "S8", "article": "第十六条"}], "evidence": "部门规范性文件", "region_note": false, "tags": ["病历复印", "授权委托", "身份材料"]}, {"id": "E4", "category": "evidence", "title": "费用票据与医保结算单据怎么保管", "summary": "医保基金支付部分由经办机构与医疗机构直接结算；个人应留存医疗费用票据、费用明细与医保结算单据，作为手工报销、商业保险理赔或后续争议核对的凭证。", "body": ["直接结算后仍会出具个人支付凭证与结算单，建议一并留存。", "医疗机构应如实出具费用单据和相关资料，并按规定保管处方、病历、检查记录、费用明细等资料。", "保管建议：按就诊日期建档，区分门诊/住院；票据照片备份；商业保险理赔通常要求原始票据或分割单，投保前先向保险公司确认材料要求。"], "sources": [{"source": "S1", "article": "第二十九条"}, {"source": "S2", "article": "第十六条"}], "evidence": "经验建议", "region_note": false, "tags": ["票据", "结算单", "存档", "商业保险"]}, {"id": "E5", "category": "evidence", "title": "就医购药时的医保凭证与委托代办材料", "summary": "参保人员应持本人医疗保障凭证就医、购药并主动出示接受查验；凭证应妥善保管防止冒名使用；委托他人代购药的，应提供委托人和受托人身份证明。", "body": ["常用凭证：社会保障卡、医保电子凭证（国家医保服务平台 APP/小程序激活）。", "委托购药：因特殊原因需委托他人代为购药的，应当提供委托人和受托人的身份证明。", "不得将本人医疗保障凭证交由他人冒名使用；凭证遗失应及时挂失并通过官方渠道补办。"], "sources": [{"source": "S2", "article": "第十七条"}], "evidence": "行政法规", "region_note": false, "tags": ["医保凭证", "电子凭证", "代办", "防冒名"]}, {"id": "C1", "category": "calc", "title": "哪些费用可以进入医保基金支付范围", "summary": "符合基本医疗保险药品目录、诊疗项目、医疗服务设施标准以及急诊、抢救的医疗费用，按国家规定从基本医保基金中支付。", "body": ["进入支付范围的四类要素：药品在目录内；诊疗项目在目录内；医疗服务设施标准符合规定；急诊、抢救费用。", "药品目录、诊疗项目和耗材范围由国家按规定组织制定，地方可按权限补充制定本行政区域内具体项目和标准并报备。", "不在目录内的药品、项目、耗材属于自费部分，基金不予支付；结算时费用单据会区分自付与自费。"], "sources": [{"source": "S1", "article": "第二十八条"}, {"source": "S2", "article": "第八条"}], "evidence": "法律", "region_note": false, "tags": ["支付范围", "药品目录", "诊疗项目"]}, {"id": "C2", "category": "calc", "title": "四类不纳入基本医保基金支付的费用", "summary": "应当从工伤保险基金支付的、应当由第三人负担的、应当由公共卫生负担的、在境外就医的医疗费用，不纳入基本医保基金支付范围；第三人不支付或无法确定第三人的，基金可先行支付后追偿。", "body": ["（一）应当从工伤保险基金中支付的；", "（二）应当由第三人负担的；", "（三）应当由公共卫生负担的；", "（四）在境外就医的。", "医疗费用依法应当由第三人负担，第三人不支付或者无法确定第三人的，由基本医保基金先行支付；先行支付后有权向第三人追偿。"], "sources": [{"source": "S1", "article": "第三十条"}], "evidence": "法律", "region_note": false, "tags": ["不予支付", "第三人责任", "境外就医", "先行支付"]}, {"id": "C3", "category": "calc", "title": "报销构成：起付线、报销比例、封顶线", "summary": "医保报销在政策范围内费用上计算：先扣起付线，再按报销比例支付，年度累计受封顶线限制；三个数值均由各统筹地区按国家规定确定，本站不填具体地方数字。", "body": ["概念框架：起付线是基金开始支付的门槛；报销比例是起付线以上范围内费用由基金承担的比例；封顶线是年度内基金统筹支付的最高限额。", "计算公式（概念演示，非某地实际标准）：统筹支付 ≈（政策范围内费用 − 起付线）× 报销比例，且不超过年度封顶线；个人负担 = 总费用 − 统筹支付。", "职工医保与居民医保、门诊与住院、不同医院级别之间的起付线和比例通常不同，以参保地公布待遇政策为准。", "本站计算器提供的是同口径估算工具，输入的起付线/比例/封顶线需替换为参保地实际数值。"], "sources": [{"source": "S1", "article": "第二十六条"}, {"source": "S9", "article": "全文"}], "evidence": "地方口径", "region_note": true, "tags": ["起付线", "报销比例", "封顶线", "计算器"]}, {"id": "C4", "category": "calc", "title": "甲类、乙类药品与先行自付", "summary": "医保药品目录内药品分甲类、乙类管理：甲类按规定比例纳入报销，乙类通常先由个人按一定比例自付剩余部分再纳入报销计算；目录与自付比例以国家和参保地最新目录为准。", "body": ["法律依据：符合基本医疗保险药品目录的费用按规定从基金支付。", "甲类：临床治疗必需、使用广泛、疗效好，同类药品中价格低的药品，按参保地规定直接纳入报销计算。", "乙类：可供临床治疗选择使用、疗效好，同类药品中价格略高的药品，一般先由个人先行自付一定比例，剩余部分再按医保规定报销。", "注意：目录每年动态调整；乙类先行自付比例各地不同，本站不列具体比例数字，以最新医保药品目录与参保地政策为准。"], "sources": [{"source": "S1", "article": "第二十八条"}], "evidence": "地方口径", "region_note": true, "tags": ["甲类", "乙类", "药品目录", "先行自付"]}, {"id": "C5", "category": "calc", "title": "大病保险：基本医保报销后的二次报销", "summary": "大病保险是基本医保制度的拓展延伸，对大病患者发生的高额合规医疗费用给予进一步保障；基本医保报销后个人负担的合规费用超过大病起付线的部分，按大病保险政策分段支付。", "body": ["制度定位：大病保险覆盖城乡居民医保参保人群，与医疗救助等制度衔接，防止家庭灾难性医疗支出。", "计算框架（概念演示）：大病保险支付 ≈（基本医保报销后个人负担的合规医疗费用 − 大病起付线）× 大病报销比例，费用越高支付比例通常越高，受大病封顶线约束。", "各地大病起付线、分段比例、封顶线与筹资标准不同，由统筹地区方案确定；职工是否纳入大病保障范围按参保地规定执行。"], "sources": [{"source": "S4", "article": "全文"}], "evidence": "国务院规范性文件", "region_note": true, "tags": ["大病保险", "二次报销", "高额费用", "计算器"]}, {"id": "C6", "category": "calc", "title": "职工医保个人账户：计入办法与家庭共济", "summary": "在职职工个人账户原则上由个人缴费（参保缴费基数的2%）计入；个人账户可用于支付本人及其配偶、父母、子女在定点医疗机构就医或定点药店购药由个人负担的费用。", "body": ["计入办法：在职职工个人账户由个人缴纳的基本医保费计入，计入标准原则上控制在本人参保缴费基数的2%；单位缴费部分全部计入统筹基金。退休人员个人账户由统筹基金按定额划入，具体额度按当地规定执行。", "家庭共济：个人账户可用于支付参保人员本人及其配偶、父母、子女在定点医疗机构就医发生的由个人负担的医疗费用，以及在定点零售药店购买药品、医疗器械、医用耗材发生的由个人负担的费用。", "共济使用需按参保地规定绑定家庭共济关系；个人账户不得用于套取现金或违规套现。"], "sources": [{"source": "S3", "article": "全文"}], "evidence": "国务院规范性文件", "region_note": true, "tags": ["个人账户", "家庭共济", "职工医保"]}, {"id": "C7", "category": "calc", "title": "异地就医结算：就医地目录、参保地政策", "summary": "跨省异地就医直接结算执行“就医地目录、参保地政策”：药品、诊疗项目、耗材等支付范围按就医地规定；起付标准、支付比例、最高支付限额、门诊慢特病病种范围等按参保地规定。", "body": ["就医地目录：执行就医地规定的支付范围及有关规定，包括基本医保药品、医疗服务项目和医用耗材等支付范围。", "参保地政策：执行参保地规定的基金起付标准、支付比例、最高支付限额、门诊慢特病病种范围等政策。", "因此同一次异地就医的报销比例，以参保地政策为准；目录外项目以就医地目录判断。"], "sources": [{"source": "S11", "article": "全文"}, {"source": "S5", "article": "全文"}], "evidence": "官方解读（经办口径）", "region_note": true, "tags": ["异地就医", "结算规则", "就医地目录", "参保地政策"]}, {"id": "C8", "category": "calc", "title": "领取失业保险金期间的医保待遇", "summary": "失业人员在领取失业保险金期间参加职工基本医疗保险，享受基本医保待遇；应当缴纳的基本医保费从失业保险基金中支付，个人不缴纳基本医保费。", "body": ["领取失业保险金期间，失业人员参加职工基本医疗保险并享受相应待遇。", "医保费用由失业保险基金支付，个人不缴费；缴费年限按当地经办规则记录。", "停发失业保险金后，医保参保状态随之变化，应及时以灵活就业身份或由新单位接续参保。"], "sources": [{"source": "S1", "article": "第四十八条"}], "evidence": "法律", "region_note": true, "tags": ["失业保险", "医保接续", "灵活就业"]}, {"id": "M1", "category": "template", "title": "异地就医备案信息填写模板", "summary": "可复制的备案信息整理模板；正式备案通过国家医保服务平台 APP、国家异地就医备案小程序或参保地窗口提交，带【】的内容按本人实际情况填写。", "body": ["可复制模板：", "【姓名】，身份证号【】，参保地【省/市】，参保险种【职工医保 / 城乡居民医保】。", "就医地【省/市】，备案类型【异地安置退休 / 异地长期居住 / 常驻异地工作 / 异地转诊 / 其他临时外出就医】。", "联系人【】，联系电话【】，备案开始日期【YYYY-MM-DD】。", "备案依据：异地长期居住人员/常驻异地工作人员提供【居住证明、工作证明等】；临时外出就医按参保地要求提供转诊或承诺材料。", "提示：备案前先阅读备案告知书；选择个人承诺免材料的地区，按页面提示签署承诺书即可。"], "sources": [{"source": "S5", "article": "第一条"}, {"source": "S6", "article": "全文"}], "evidence": "部门规范性文件", "region_note": false, "tags": ["模板", "异地备案", "小程序"]}, {"id": "M2", "category": "template", "title": "病历复印申请模板", "summary": "向医疗机构病案室提交的病历复制申请文本；本人办理与委托代理分别附身份材料，带【】处按实际填写。", "body": ["可复制模板：", "病历复制申请书", "申请人：【姓名】，与患者关系【本人 / 委托代理人 / 法定继承人】，联系电话【】。", "患者：【姓名】，性别【】，住院号/门诊号【】，就诊科室【】，入院日期【】，出院日期【】。", "申请复制以下病历资料：【入院记录 / 手术同意书 / 麻醉记录 / 手术记录 / 出院记录 / 病理报告 / 检验报告 / 医学影像资料 / 其他】。", "本人申请附有效身份证明复印件；委托代理另附：患者及代理人身份证明、代理关系证明材料、授权委托书。", "申请人签名：【】  申请日期：【YYYY-MM-DD】", "提示：复制时应有申请人或近亲属在场；复制病历资料由医疗机构加盖证明印记。"], "sources": [{"source": "S7", "article": "第十七条"}, {"source": "S7", "article": "第十八条"}], "evidence": "部门规范性文件", "region_note": false, "tags": ["模板", "病历复印", "授权委托"]}, {"id": "M3", "category": "template", "title": "手工报销材料清单与说明模板", "summary": "自费结算后申请手工报销的自查清单；材料名称与受理时限以参保地医保经办机构最新要求为准，本模板仅作整理底稿。", "body": ["可复制模板（材料自查清单）：", "1. 申请人身份证件、医保凭证（社保卡/医保电子凭证截图）。", "2. 医疗费用原始发票（财政票据或医疗机构收费票据）。", "3. 费用明细清单（加盖医院印章）。", "4. 诊断证明、出院小结/出院记录。", "5. 门诊病历或住院病历复印件（按需要）。", "6. 异地就医：备案记录或补办备案说明。", "7. 本人银行账户信息（户名、账号、开户行）。", "情况说明：本人于【YYYY-MM-DD】在【医院名称】就诊，因【未直接结算/未备案后补办/其他】申请手工报销，票据真实，未在其他渠道重复报销。申请人签名【】。", "提示：商业保险已报销分割过的，按保险公司要求提供分割单；具体材料目录与截止日期先电话咨询参保地经办机构或 12393。"], "sources": [{"source": "S5", "article": "第一条"}], "evidence": "地方口径", "region_note": true, "tags": ["模板", "手工报销", "材料清单"]}, {"id": "M4", "category": "template", "title": "家庭就医费用留存台账模板", "summary": "用表格记录每次就诊的费用、票据与报销情况，便于对账、商业保险理赔和复核；可复制为电子表格或手写本。", "body": ["可复制模板（台账列）：", "就诊日期 | 就诊人 | 医院/科室 | 门诊/住院 | 诊断 | 总费用 | 医保支付 | 个人自付 | 票据编号 | 报告/病历是否留存 | 备注", "记录要点：一次就诊一行；发票、报告、病历按日期归档；异地就医额外登记备案类型与就医地。", "法律对应：病历与费用明细属于可复印、可查阅的资料，家庭台账是个人备份，不替代医疗机构保管的原始病历。"], "sources": [{"source": "S7", "article": "第十九条"}], "evidence": "经验建议", "region_note": false, "tags": ["模板", "台账", "费用记录"]}, {"id": "Q1", "category": "faq", "title": "没带社保卡，能用医保电子凭证就医吗？", "summary": "可以通过国家医保服务平台 APP 或相关小程序激活医保电子凭证，在联网定点医药机构出示凭证二维码或条码结算；具体认牌设备以就医机构为准。", "body": ["医保电子凭证与社会保障卡同为有效医保凭证，可在支持的定点医疗机构、定点药店使用。", "首次使用需完成实名认证与激活；家人可按平台指引绑定亲情账户。", "若机构设备不支持电子凭证，可先自费后按参保地规定申请手工报销（见 T8）。"], "sources": [{"source": "S5", "article": "第一条"}, {"source": "S12", "article": "门户入口"}], "evidence": "官方解读（经办口径）", "region_note": false, "tags": ["电子凭证", "社保卡", "FAQ"]}, {"id": "Q2", "category": "faq", "title": "急诊、抢救没来得及备案，能报销吗？", "summary": "异地急诊抢救人员视同已备案，无需再办理备案手续；急诊、抢救费用属于法定医保基金支付范围要素之一。", "body": ["根据跨省异地就医直接结算经办规则，异地急诊抢救人员视同已备案。", "就诊时仍应主动出示医保凭证；保留急诊病历、抢救记录与费用票据。", "如未能直接结算，出院后按参保地规定补办手续并申请手工报销。"], "sources": [{"source": "S5", "article": "第一条"}, {"source": "S1", "article": "第二十八条"}], "evidence": "部门规范性文件", "region_note": false, "tags": ["急诊", "抢救", "备案", "FAQ"]}, {"id": "Q3", "category": "faq", "title": "门诊慢特病怎么纳入保障？", "summary": "门诊慢特病保障是门诊共济与异地结算的组成部分；病种范围、认定条件、待遇标准由参保地规定，通常需要经过定点医疗机构认定或备案。", "body": ["政策方向：加强慢性病、特殊疾病的门诊保障，部分门特、慢病、大病治疗在门诊按住院政策管理。", "办理路径：向参保地经办机构或定点医院医保窗口申请慢特病资格认定，提交诊断证明与病史资料。", "跨省异地：门诊慢特病相关治疗费用逐步纳入跨省直接结算范围；能否直接结算取决于就医地联网开通情况与参保地病种范围。"], "sources": [{"source": "S3", "article": "全文"}, {"source": "S5", "article": "全文"}], "evidence": "地方口径", "region_note": true, "tags": ["门诊慢特病", "病种认定", "FAQ"]}, {"id": "Q4", "category": "faq", "title": "生育相关医疗费用由哪里支付？", "summary": "生育医疗费用包括生育的医疗费用、计划生育的医疗费用及法律法规规定的其他项目费用；生育保险与职工医保合并实施后，按参保地医保经办规定结算。", "body": ["法定范围：生育的医疗费用、计划生育的医疗费用、法律、法规规定的其他项目费用。", "参保职工按规定享受生育保险待遇；未就业配偶等情形按参保地政策执行。", "产检、住院分娩费用的报销比例与津贴申领流程以参保地医保/经办机构口径为准。"], "sources": [{"source": "S1", "article": "第五十五条"}], "evidence": "法律", "region_note": true, "tags": ["生育", "生育保险", "FAQ"]}, {"id": "Q5", "category": "faq", "title": "医保断缴有什么影响？换城市工作怎么接续？", "summary": "个人跨统筹地区就业的，基本医疗保险关系随本人转移，缴费年限累计计算；断缴期间待遇等待期、个人账户处理等按参保地规定执行。", "body": ["转移接续：跨统筹地区就业，医保关系随本人转移，缴费年限累计计算。", "断缴影响：中断缴费可能影响当期待遇享受与连续缴费年限认定；各地是否设等待期、等待期多长由统筹地区规定。", "接续渠道：通过国家医保服务平台或新旧参保地经办机构办理转移接续；离职后可先以灵活就业身份参保，避免空档。"], "sources": [{"source": "S1", "article": "第三十二条"}, {"source": "S1", "article": "第二十七条"}], "evidence": "法律", "region_note": true, "tags": ["断缴", "转移接续", "缴费年限", "FAQ"]}, {"id": "Q6", "category": "faq", "title": "职工医保个人账户可以给家人用吗？", "summary": "可以在规定范围内用于支付本人及其配偶、父母、子女在定点医疗机构就医、定点药店购药由个人负担的费用；使用前按参保地规定绑定家庭共济关系。", "body": ["共济范围：配偶、父母、子女在定点医疗机构就医的个人负担费用，以及在定点零售药店购药、买医疗器械和医用耗材的个人负担费用。", "使用前提：按当地医保渠道绑定共济备案；家人需已参保或符合当地共济身份要求。", "红线：不得用个人账户套取现金，不得帮他人冒名就医购药。"], "sources": [{"source": "S3", "article": "全文"}], "evidence": "国务院规范性文件", "region_note": true, "tags": ["个人账户", "家庭共济", "FAQ"]}, {"id": "Q7", "category": "faq", "title": "遇到分解住院、过度检查、重复收费怎么办？", "summary": "定点医药机构不得分解住院、挂床住院，不得过度诊疗、过度检查、分解处方、超量开药、重复开药，不得重复收费、超标准收费、分解项目收费；可向医保行政部门或 12393 反映。", "body": ["法定禁止行为：分解住院、挂床住院；违反诊疗规范过度诊疗、过度检查、分解处方、超量开药、重复开药或提供其他不必要医药服务；重复收费、超标准收费、分解项目收费；串换药品、耗材、项目和服务设施。", "个人动作：先保留费用清单、病历、处方与沟通记录；向医院医保窗口或物价部门核实；对违规收费有异议的，向参保地医保行政部门投诉举报。", "官方渠道：国家医保服务平台、12393 医保服务热线、参保地医保局官网。"], "sources": [{"source": "S2", "article": "第十五条"}, {"source": "S2", "article": "第三十八条"}, {"source": "S12", "article": "门户入口"}], "evidence": "行政法规", "region_note": false, "tags": ["违规收费", "过度检查", "投诉", "FAQ"]}, {"id": "Q8", "category": "faq", "title": "冒名就医、骗保有什么法律后果？", "summary": "不得将本人凭证交由他人冒名使用，不得通过伪造变造资料、虚构医药服务等方式骗取医保基金；个人骗保将被责令退回，并处骗取金额2倍以上5倍以下罚款，属参保人员的可暂停联网结算3至12个月。", "body": ["个人禁止行为：不得转卖药品、接受返还现金实物或获取其他非法利益；不得伪造、变造、隐匿、涂改、销毁医学文书、证明、会计凭证、电子信息，或虚构医药服务项目骗取基金。", "法律责任：个人造成基金损失的责令退回；属于参保人员的，暂停医疗费用联网结算3个月至12个月；以骗保为目的实施上述行为的，处骗取金额2倍以上5倍以下罚款。", "单位与机构骗保同样适用退回、罚款、解除协议、吊销资格等处理；构成犯罪的依法追究刑事责任。"], "sources": [{"source": "S2", "article": "第十九条"}, {"source": "S2", "article": "第二十条"}, {"source": "S2", "article": "第四十一条"}, {"source": "S1", "article": "第八十八条"}], "evidence": "行政法规", "region_note": false, "tags": ["骗保", "法律责任", "冒名就医", "FAQ"]}, {"id": "R1", "category": "region", "title": "起付线、报销比例、封顶线：各地不同，以参保地为准", "summary": "职工和居民医保待遇标准按国家规定执行，具体起付标准、支付比例、最高支付限额由各统筹地区制定；本站不罗列、不推算各地数字。", "body": ["法律依据：职工基本医疗保险、新型农村合作医疗和城镇居民基本医疗保险的待遇标准按照国家规定执行。", "差异来源：统筹地区根据经济水平、基金收支与人群结构确定门诊/住院起付线、比例与封顶线；医院级别不同比例也可能不同。", "查询方式：国家医保服务平台 APP、参保地医保局官网、12393 热线；异地就医时比例按参保地政策（见 C7）。"], "sources": [{"source": "S1", "article": "第二十六条"}], "evidence": "地方口径", "region_note": true, "tags": ["地方差异", "待遇标准", "查询入口"]}, {"id": "R2", "category": "region", "title": "居民医保集中缴费期与待遇等待期", "summary": "城乡居民医保按年度参保缴费，集中缴费期、补缴规则与待遇享受等待期由统筹地区规定；错过集中缴费期可能影响待遇起始时间。", "body": ["制度框架：城乡居民医保实行个人缴费和政府补贴相结合，原则上按年度参保。", "地方差异：集中缴费月份、待遇等待期天数、补缴后何时享受待遇，各地不同；新生儿等特殊群体参保规则也有地方规定。", "建议：每年集中缴费期内完成缴费；参保前向户籍所在地或居住地街道/乡镇医保经办点确认当年截止日期。"], "sources": [{"source": "S9", "article": "全文"}, {"source": "S1", "article": "第二十五条"}], "evidence": "地方口径", "region_note": true, "tags": ["居民医保", "缴费期", "等待期", "地方差异"]}, {"id": "R3", "category": "region", "title": "门诊慢特病病种范围与待遇的地区差异", "summary": "门诊慢特病保障的病种目录、认定标准、报销比例和年度限额由参保地制定；同一疾病在不同地区的门特资格与待遇可能不同。", "body": ["政策方向：逐步将费用高、治疗周期长的疾病门诊费用纳入保障范围。", "地方差异：病种清单、认定医疗机构、申报材料、待遇比例按统筹地区方案执行；跨省直接结算的门特病种范围以两地开通情况为准。", "建议：确诊后先向参保地经办机构确认病种是否在当地门特目录内，再准备认定材料。"], "sources": [{"source": "S3", "article": "全文"}], "evidence": "地方口径", "region_note": true, "tags": ["门诊慢特病", "病种范围", "地方差异"]}, {"id": "R4", "category": "region", "title": "官方查询与咨询入口", "summary": "国家医保服务平台 APP/小程序、国家医保局官网、12393 医保服务热线，以及参保地医保局官网与经办窗口，是核实参保状态、待遇标准与定点机构的官方渠道。", "body": ["国家级入口：国家医疗保障局门户网站（nhsa.gov.cn）；国家医保服务平台 APP；国家异地就医备案小程序；国务院客户端小程序医保服务专区。", "热线：12393 医疗保障服务热线，咨询参保、报销、备案与投诉。", "地方入口：各统筹地区医疗保障局官网、政务服务网、街道/乡镇经办窗口；本站仅链接国家门户，不代为公布地方标准。", "警惕非官方代办与收费咨询；任何要求转账、代购药品、套现个人账户的行为都不合规。"], "sources": [{"source": "S12", "article": "门户入口"}], "evidence": "官方解读（经办口径）", "region_note": true, "tags": ["查询入口", "12393", "官方渠道"]}], "categories": [{"id": "timeline", "label": "流程时间线与时效"}, {"id": "evidence", "label": "材料与证据清单"}, {"id": "calc", "label": "报销计算规则"}, {"id": "template", "label": "可复制模板"}, {"id": "faq", "label": "常见问答"}, {"id": "region", "label": "地方差异提示"}], "verified_date": "2026-12-15", "evidence_levels": ["法律", "行政法规", "部门规章", "国务院规范性文件", "部门规范性文件", "官方解读（经办口径）", "地方口径", "经验建议"]};
+</script>
+<script>
+/*
+ * 医保报销估算核心公式（纯函数，无 DOM 依赖）
+ * 同一份逻辑同时供浏览器内联脚本与 Node 自动化测试调用。
+ * 注意：起付线、报销比例、封顶线均需代入参保地实际数值；本工具只做同口径估算，不构成待遇承诺。
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory();
+  } else {
+    root.Calc = factory();
+  }
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  function num(v) {
+    const n = Number(v);
+    return Number.isFinite(n) && n > 0 ? n : 0;
+  }
+
+  function round2(x) {
+    return Math.round((x + Number.EPSILON) * 100) / 100;
+  }
+
+  // 统筹基金估算：
+  // 范围内费用扣起付线后 × 报销比例，受年度封顶线约束；个人负担 = 总费用 − 基金支付。
+  function estimatePool(input) {
+    const totalFee = num(input.totalFee);
+    const coveredFee = num(input.coveredFee);
+    const deductible = num(input.deductible);
+    const rate = Number.isFinite(Number(input.rate)) && Number(input.rate) >= 0 && Number(input.rate) <= 1
+      ? Number(input.rate) : 0;
+    const capRaw = Number(input.cap);
+    const hasCap = Number.isFinite(capRaw) && capRaw > 0;
+
+    const afterDeduct = Math.max(0, coveredFee - deductible);
+    let fundPay = afterDeduct * rate;
+    if (hasCap) fundPay = Math.min(fundPay, capRaw);
+    fundPay = round2(fundPay);
+
+    return {
+      totalFee: round2(totalFee),
+      coveredFee: round2(coveredFee),
+      deductible: round2(deductible),
+      rate: rate,
+      cap: hasCap ? round2(capRaw) : null,
+      afterDeduct: round2(afterDeduct),
+      fundPay: fundPay,
+      personalPay: round2(totalFee - fundPay)
+    };
+  }
+
+  // 大病保险二次估算：
+  // 基本医保报销后个人负担的合规费用 − 大病起付线，× 大病报销比例，受大病封顶线约束。
+  function estimateCriticalIllness(input) {
+    const compliantOutOfPocket = num(input.compliantOutOfPocket);
+    const ciDeductible = num(input.ciDeductible);
+    const ciRate = Number.isFinite(Number(input.ciRate)) && Number(input.ciRate) >= 0 && Number(input.ciRate) <= 1
+      ? Number(input.ciRate) : 0;
+    const capRaw = Number(input.ciCap);
+    const hasCap = Number.isFinite(capRaw) && capRaw > 0;
+
+    const base = Math.max(0, compliantOutOfPocket - ciDeductible);
+    let pay = base * ciRate;
+    if (hasCap) pay = Math.min(pay, capRaw);
+
+    return {
+      compliantOutOfPocket: round2(compliantOutOfPocket),
+      ciDeductible: round2(ciDeductible),
+      ciRate: ciRate,
+      ciCap: hasCap ? round2(capRaw) : null,
+      base: round2(base),
+      pay: round2(pay)
+    };
+  }
+
+  return { estimatePool: estimatePool, estimateCriticalIllness: estimateCriticalIllness, round2: round2 };
+});
+
+</script>
+<script>
+/* 离线站前端逻辑：搜索、分类筛选、条目渲染、模板复制、报销估算计算器 */
+(function () {
+  'use strict';
+
+  const DATA = window.HANDBOOK_DATA;
+  const sourceMap = {};
+  DATA.sources.forEach(function (s) { sourceMap[s.id] = s; });
+
+  let activeCategory = 'all';
+  let keyword = '';
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function sourceLinks(entry) {
+    return entry.sources.map(function (ref) {
+      const src = sourceMap[ref.source];
+      if (!src) return '';
+      const label = src.title + ' · ' + ref.article;
+      return '<div class="src-item">[' + escapeHtml(ref.source) + '] ' +
+        escapeHtml(ref.article) + ' · <a href="' + escapeHtml(src.url) + '" target="_blank" rel="noopener noreferrer">' +
+        escapeHtml(src.title) + '<\/a><\/div>';
+    }).join('');
+  }
+
+  function renderCard(entry) {
+    const regionBadge = entry.region_note ? '<span class="badge region">地方口径<\/span>' : '';
+    const copyBtn = entry.category === 'template'
+      ? '<button class="copy-btn" data-id="' + escapeHtml(entry.id) + '">复制模板文本<\/button>'
+      : '';
+    const bodyHtml = '<ul class="body-list">' + entry.body.map(function (line) {
+      return '<li>' + escapeHtml(line) + '<\/li>';
+    }).join('') + '<\/ul>';
+    return '<article class="card" id="' + escapeHtml(entry.id) + '">' +
+      '<h3>' + escapeHtml(entry.title) + '<\/h3>' +
+      '<div class="meta">' +
+        '<span class="badge">' + escapeHtml(entry.evidence) + '<\/span>' +
+        '<span class="badge">' + escapeHtml(entry.category) + '<\/span>' +
+        regionBadge +
+      '<\/div>' +
+      '<p class="summary">' + escapeHtml(entry.summary) + '<\/p>' +
+      bodyHtml +
+      '<div class="sources">' + sourceLinks(entry) + '<\/div>' +
+      copyBtn +
+    '<\/article>';
+  }
+
+  function matches(entry) {
+    if (activeCategory !== 'all' && entry.category !== activeCategory) return false;
+    if (!keyword) return true;
+    const hay = [entry.title, entry.summary, entry.tags.join(' '), entry.body.join(' ')].join(' ');
+    return hay.toLowerCase().indexOf(keyword.toLowerCase()) >= 0;
+  }
+
+  function render() {
+    const list = DATA.entries.filter(matches);
+    const container = document.getElementById('entries');
+    if (list.length === 0) {
+      container.innerHTML = '<div class="empty">没有匹配的条目，换个关键词试试。<\/div>';
+      return;
+    }
+    container.innerHTML = list.map(renderCard).join('');
+    document.querySelectorAll('.copy-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const entry = DATA.entries.find(function (e) { return e.id === btn.dataset.id; });
+        if (!entry) return;
+        const text = entry.body.join('\n');
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = '已复制 ✓';
+          btn.classList.add('done');
+          setTimeout(function () { btn.textContent = '复制模板文本'; btn.classList.remove('done'); }, 1600);
+        }).catch(function () {
+          const ta = document.createElement('textarea');
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          document.execCommand('copy'); document.body.removeChild(ta);
+          btn.textContent = '已复制 ✓';
+        });
+      });
+    });
+  }
+
+  function initChips() {
+    const chips = document.getElementById('chips');
+    const all = [{ id: 'all', label: '全部' }].concat(DATA.categories);
+    chips.innerHTML = all.map(function (c) {
+      return '<button class="chip' + (c.id === 'all' ? ' active' : '') + '" data-id="' + c.id + '">' + escapeHtml(c.label) + '<\/button>';
+    }).join('');
+    chips.querySelectorAll('.chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        activeCategory = chip.dataset.id;
+        chips.querySelectorAll('.chip').forEach(function (x) { x.classList.remove('active'); });
+        chip.classList.add('active');
+        render();
+      });
+    });
+  }
+
+  function bindPoolCalc() {
+    const btn = document.getElementById('pool-calc');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      const r = Calc.estimatePool({
+        totalFee: document.getElementById('pool-total').value,
+        coveredFee: document.getElementById('pool-covered').value,
+        deductible: document.getElementById('pool-deductible').value,
+        rate: document.getElementById('pool-rate').value,
+        cap: document.getElementById('pool-cap').value
+      });
+      const ratePct = (r.rate * 100).toFixed(1) + '%';
+      document.getElementById('pool-result').innerHTML =
+        '<div class="line">统筹基金支付：<strong>¥' + r.fundPay.toFixed(2) + '<\/strong><\/div>' +
+        '<div class="line">个人负担：<strong>¥' + r.personalPay.toFixed(2) + '<\/strong><\/div>' +
+        '<div class="formula">公式：（政策范围内费用 ¥' + r.coveredFee.toFixed(2) + ' − 起付线 ¥' + r.deductible.toFixed(2) +
+        '）× 报销比例 ' + ratePct + (r.cap ? '，受封顶线 ¥' + r.cap.toFixed(2) + ' 约束' : '') + ' = 基金支付。<\/div>' +
+        '<div class="notice">依据《社会保险法》第二十八条、第二十九条；起付线/比例/封顶线为参保地口径，请替换为当地实际数值。本结果为估算，不构成待遇承诺。<\/div>';
+    });
+  }
+
+  function bindIllnessCalc() {
+    const btn = document.getElementById('ill-calc');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      const r = Calc.estimateCriticalIllness({
+        compliantOutOfPocket: document.getElementById('ill-out').value,
+        ciDeductible: document.getElementById('ill-deductible').value,
+        ciRate: document.getElementById('ill-rate').value,
+        ciCap: document.getElementById('ill-cap').value
+      });
+      const ratePct = (r.ciRate * 100).toFixed(1) + '%';
+      document.getElementById('ill-result').innerHTML =
+        '<div class="line">大病保险支付：<strong>¥' + r.pay.toFixed(2) + '<\/strong><\/div>' +
+        '<div class="formula">公式：（合规个人负担 ¥' + r.compliantOutOfPocket.toFixed(2) + ' − 大病起付线 ¥' + r.ciDeductible.toFixed(2) +
+        '）× 大病报销比例 ' + ratePct + (r.ciCap ? '，受大病封顶线 ¥' + r.ciCap.toFixed(2) + ' 约束' : '') + '。<\/div>' +
+        '<div class="notice">依据国办发〔2015〕57号；大病起付线、分段比例与封顶线以参保地方案为准。<\/div>';
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    initChips();
+    render();
+    const search = document.getElementById('search');
+    search.addEventListener('input', function () { keyword = search.value.trim(); render(); });
+    bindPoolCalc();
+    bindIllnessCalc();
+  });
+})();
+
+</script>
+</body>
+</html>

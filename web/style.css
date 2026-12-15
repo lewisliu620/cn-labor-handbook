@@ -1,0 +1,151 @@
+/* cn-care-handbook 离线站样式：无外部字体/CDN，系统字体栈 */
+:root {
+  --blue: #4A90E2;
+  --green: #7ED321;
+  --red: #FF6B6B;
+  --ink: #333333;
+  --muted: #666666;
+  --line: #e3e8ef;
+  --bg: #f6f8fb;
+  --card: #ffffff;
+  --highlight: #fff7e6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 16px 64px; }
+
+header.site {
+  background: linear-gradient(135deg, #3b7bd4, #4A90E2);
+  color: #fff;
+  padding: 28px 16px 22px;
+}
+header.site .wrap { padding-bottom: 0; }
+header.site h1 { margin: 0 0 8px; font-size: 24px; }
+header.site p { margin: 4px 0; opacity: 0.95; }
+
+.disclaimer {
+  margin-top: 16px;
+  background: var(--highlight);
+  border-left: 4px solid var(--red);
+  color: #7a3b3b;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 10;
+  padding: 12px 0;
+}
+.toolbar input[type="search"] {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 16px;
+  background: var(--card);
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.chip {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--muted);
+}
+.chip.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  margin: 14px 0;
+}
+.card h3 { margin: 0 0 6px; font-size: 18px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+.badge {
+  font-size: 12px;
+  border-radius: 6px;
+  padding: 2px 8px;
+  background: #eef4fc;
+  color: var(--blue);
+}
+.badge.法律 { background: #e8f5e9; color: #2e7d32; }
+.badge.行政法规 { background: #e8f5e9; color: #2e7d32; }
+.badge.部门规章 { background: #e3f2fd; color: #1565c0; }
+.badge.国务院规范性文件 { background: #e3f2fd; color: #1565c0; }
+.badge.部门规范性文件 { background: #e3f2fd; color: #1565c0; }
+.badge.官方解读（经办口径） { background: #f3e5f5; color: #7b1fa2; }
+.badge.地方口径 { background: var(--highlight); color: #b26a00; }
+.badge.经验建议 { background: #f0f0f0; color: #555; }
+.badge.region { background: #ffebee; color: var(--red); }
+
+.summary { color: var(--muted); margin: 6px 0; }
+.body-list { margin: 10px 0; padding-left: 0; list-style: none; }
+.body-list li { padding: 4px 0; }
+.body-list li::before { content: "·"; color: var(--blue); margin-right: 8px; }
+
+.sources { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px; font-size: 13px; }
+.sources a { color: var(--blue); text-decoration: none; word-break: break-all; }
+.sources a:hover { text-decoration: underline; }
+.src-item { margin: 4px 0; color: var(--muted); }
+
+.copy-btn {
+  margin-top: 8px;
+  border: 1px solid var(--blue);
+  background: #fff;
+  color: var(--blue);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.copy-btn.done { background: var(--green); border-color: var(--green); color: #fff; }
+
+.calc-section { margin: 24px 0; }
+.calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 640px) { .calc-grid { grid-template-columns: 1fr; } }
+.field { margin: 10px 0; }
+.field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+.field input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 16px;
+}
+.calc-result {
+  background: #f3f9ee;
+  border: 1px solid var(--green);
+  border-radius: 10px;
+  padding: 14px;
+  margin-top: 12px;
+}
+.calc-result .line { margin: 4px 0; }
+.formula { font-size: 13px; color: var(--muted); }
+.notice { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+footer.site {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+.empty { color: var(--muted); text-align: center; padding: 30px 0; }
